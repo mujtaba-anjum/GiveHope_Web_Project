@@ -1,0 +1,108 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-title">
+    <div class="container">
+        <h3 class="mb-0">Admin Dashboard</h3>
+        <small>Overview of the whole platform</small>
+    </div>
+</div>
+
+<div class="container">
+
+    <form id="antiForgeryForm">@Html.AntiForgeryToken()</form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat"><h3>@Model.ApprovedNgos.Count</h3><small>Verified NGOs</small></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><h3>@Model.PendingNgos.Count</h3><small>Pending NGOs</small></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><h3>@Model.Campaigns.Count</h3><small>Campaigns</small></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><h3>Rs. @Model.TotalRaised.ToString("N0")</h3><small>Total raised</small></div></div>
+    </div>
+
+    <div id="adminMessage" class="alert alert-success d-none"></div>
+
+    <div class="box mb-4">
+        <h5>NGOs Waiting for Approval</h5>
+        @if (Model.PendingNgos.Count == 0)
+        {
+            <p class="text-muted mb-0">No NGO is waiting for approval.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>NGO Name</th><th>Registration No.</th><th>City</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var n in Model.PendingNgos)
+                        {
+                            <tr>
+                                <td>@n.Name</td>
+                                <td>@n.RegistrationNumber</td>
+                                <td>@n.City</td>
+                                <td>
+                                    <button type="button" class="btn btn-soft btn-sm btn-ngo-action"
+                                            data-id="@n.Id" data-status="Approved"
+                                            data-url="@Url.Action("SetNgoStatus", "Admin")">Approve</button>
+                                    <button type="button" class="btn btn-peach btn-sm btn-ngo-action"
+                                            data-id="@n.Id" data-status="Rejected"
+                                            data-url="@Url.Action("SetNgoStatus", "Admin")">Reject</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="box mb-4">
+        <h5>Verified NGOs</h5>
+        @if (Model.ApprovedNgos.Count == 0)
+        {
+            <p class="text-muted mb-0">No verified NGOs yet.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>NGO Name</th><th>City</th><th>Registration No.</th></tr></thead>
+                    <tbody>
+                        @foreach (var n in Model.ApprovedNgos)
+                        {
+                            <tr><td>@n.Name</td><td>@n.City</td><td>@n.RegistrationNumber</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="box">
+        <h5>All Campaigns</h5>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Campaign</th><th>NGO</th><th>Raised</th><th>Target</th><th>Status</th></tr></thead>
+                <tbody>
+                    @foreach (var c in Model.Campaigns)
+                    {
+                        <tr>
+                            <td>@c.Title</td>
+                            <td>@c.NgoName</td>
+                            <td>Rs. @c.RaisedAmount.ToString("N0")</td>
+                            <td>Rs. @c.TargetAmount.ToString("N0")</td>
+                            <td><span class="tag @(c.Status == "Active" ? "tag-green" : "tag-peach")">@c.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js"></script>
+}

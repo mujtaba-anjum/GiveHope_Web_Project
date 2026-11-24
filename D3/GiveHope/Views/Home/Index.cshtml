@@ -1,0 +1,41 @@
+@model IEnumerable<Campaign>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <div class="container">
+        <h1>Small help can make a big change</h1>
+        <p class="my-3">GiveHope connects donors with trusted NGOs. Choose a cause and donate.</p>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-soft btn-lg">Start Donating</a>
+        }
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h3 class="mb-4 text-center">Campaigns</h3>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-6">
+            <input type="text" id="searchBox" class="form-control"
+                   placeholder="Search by title or category..."
+                   data-url="@Url.Action("Search", "Campaigns")" />
+        </div>
+    </div>
+
+    <div id="campaignList">
+        <partial name="_CampaignCards" model="Model" />
+    </div>
+</div>
+
+@if (User.IsInRole("Donor"))
+{
+    <partial name="_DonateModal" />
+}
+
+@section Scripts {
+    <script src="~/js/search.js"></script>
+    <script src="~/js/donate.js"></script>
+}

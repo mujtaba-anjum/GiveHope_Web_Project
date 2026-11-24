@@ -1,0 +1,52 @@
+@model IEnumerable<Campaign>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No campaigns found.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var c in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="box campaign-card h-100" data-id="@c.Id">
+                    <span class="tag tag-green">@c.Category</span>
+                    <h5 class="mt-3">@c.Title</h5>
+                    <p class="small text-muted">by @c.NgoName</p>
+
+                    <div class="progress mb-2">
+                        <div class="progress-bar" style="width: @(c.Percent)%"></div>
+                    </div>
+                    <p class="small mb-1">
+                        <span class="raised-text">Rs. @c.RaisedAmount.ToString("N0") raised</span>
+                        of Rs. @c.TargetAmount.ToString("N0")
+                    </p>
+                    <p class="small text-muted">Ends on @c.Deadline.ToString("dd MMM yyyy")</p>
+
+                    <div class="donate-area">
+                        @if (c.Status == "Active")
+                        {
+                            if (User.IsInRole("Donor"))
+                            {
+                                <button type="button" class="btn btn-soft btn-sm btn-donate"
+                                        data-id="@c.Id" data-title="@c.Title"
+                                        data-bs-toggle="modal" data-bs-target="#donateModal">
+                                    Donate
+                                </button>
+                            }
+                            else if (!User.Identity.IsAuthenticated)
+                            {
+                                <a asp-controller="Account" asp-action="Login" class="btn btn-soft btn-sm">Login to donate</a>
+                            }
+                        }
+                        else
+                        {
+                            <span class="tag tag-peach">Completed</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
