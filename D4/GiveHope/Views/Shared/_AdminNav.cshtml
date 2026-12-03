@@ -1,0 +1,12 @@
+@{
+    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    string Active(string action) => current == action ? "active" : "";
+}
+
+<ul class="nav nav-pills admin-nav mb-4">
+    <li class="nav-item"><a class="nav-link @Active("Index")" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link @Active("Ngos")" asp-controller="Admin" asp-action="Ngos">NGOs</a></li>
+    <li class="nav-item"><a class="nav-link @Active("Campaigns")" asp-controller="Admin" asp-action="Campaigns">Campaigns</a></li>
+    <li class="nav-item"><a class="nav-link @Active("Users")" asp-controller="Admin" asp-action="Users">Users</a></li>
+    <li class="nav-item"><a class="nav-link @Active("Donations")" asp-controller="Admin" asp-action="Donations">Donations</a></li>
+</ul>

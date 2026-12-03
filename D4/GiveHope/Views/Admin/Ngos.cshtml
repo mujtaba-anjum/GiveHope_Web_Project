@@ -1,0 +1,84 @@
+@model AdminNgosViewModel
+@{
+    ViewData["Title"] = "NGOs";
+    var statuses = new[] { "Pending", "Approved", "Suspended", "Rejected" };
+}
+
+<div class="page-title">
+    <div class="container">
+        <h3 class="mb-0">NGOs</h3>
+    </div>
+</div>
+
+<div class="container">
+
+    <partial name="_AdminNav" />
+
+    <form id="antiForgeryForm">@Html.AntiForgeryToken()</form>
+    <div id="adminMessage" class="alert d-none"></div>
+
+    <div class="mb-3">
+        <a asp-action="Ngos" class="btn btn-sm @(string.IsNullOrEmpty(Model.Status) ? "btn-soft" : "btn-outline-secondary")">All</a>
+        @foreach (var s in statuses)
+        {
+            <a asp-action="Ngos" asp-route-status="@s" class="btn btn-sm @(Model.Status == s ? "btn-soft" : "btn-outline-secondary")">@s</a>
+        }
+    </div>
+
+    <div class="box">
+        @if (Model.Ngos.Count == 0)
+        {
+            <p class="text-muted mb-0">No NGOs found.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>NGO Name</th><th>Registration No.</th><th>City</th><th>Joined</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var n in Model.Ngos)
+                        {
+                            <tr>
+                                <td>@n.Name</td>
+                                <td>@n.RegistrationNumber</td>
+                                <td>@n.City</td>
+                                <td>@n.CreatedAt.ToString("dd MMM yyyy")</td>
+                                <td><span class="tag @(n.Status == "Approved" ? "tag-green" : "tag-peach")">@n.Status</span></td>
+                                <td class="text-nowrap">
+                                    @if (n.Status == "Pending")
+                                    {
+                                        <button type="button" class="btn btn-soft btn-sm btn-admin-action"
+                                                data-id="@n.Id" data-status="Approved"
+                                                data-url="@Url.Action("SetNgoStatus", "Admin")">Approve</button>
+                                        <button type="button" class="btn btn-peach btn-sm btn-admin-action"
+                                                data-id="@n.Id" data-status="Rejected"
+                                                data-url="@Url.Action("SetNgoStatus", "Admin")">Reject</button>
+                                    }
+                                    else if (n.Status == "Approved")
+                                    {
+                                        <button type="button" class="btn btn-peach btn-sm btn-admin-action"
+                                                data-id="@n.Id" data-status="Suspended"
+                                                data-confirm="Suspend this NGO? Its campaigns will be hidden and it cannot create campaigns."
+                                                data-url="@Url.Action("SetNgoStatus", "Admin")">Suspend</button>
+                                    }
+                                    else if (n.Status == "Suspended")
+                                    {
+                                        <button type="button" class="btn btn-soft btn-sm btn-admin-action"
+                                                data-id="@n.Id" data-status="Approved"
+                                                data-url="@Url.Action("SetNgoStatus", "Admin")">Reactivate</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js"></script>
+}

@@ -1,0 +1,9 @@
+@model DashboardStats
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg"><div class="stat"><h3>@Model.TotalUsers</h3><small>Users</small></div></div>
+    <div class="col-6 col-md-4 col-lg"><div class="stat"><h3>@Model.VerifiedNgos</h3><small>Verified NGOs</small></div></div>
+    <div class="col-6 col-md-4 col-lg"><div class="stat"><h3>@Model.PendingNgos</h3><small>Pending NGOs</small></div></div>
+    <div class="col-6 col-md-4 col-lg"><div class="stat"><h3>@Model.ActiveCampaigns / @Model.TotalCampaigns</h3><small>Active campaigns</small></div></div>
+    <div class="col-6 col-md-4 col-lg"><div class="stat"><h3>Rs. @Model.TotalRaised.ToString("N0")</h3><small>Total raised</small></div></div>
+</div>

@@ -1,0 +1,35 @@
+@model List<Campaign>
+
+<div class="box">
+    <h5>Top Campaigns</h5>
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted mb-0">No campaigns yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Campaign</th><th>NGO</th><th style="width:30%">Progress</th><th>Raised</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.Title</td>
+                            <td>@c.NgoName</td>
+                            <td>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: @(c.Percent)%"></div>
+                                </div>
+                                <small class="text-muted">@c.Percent%</small>
+                            </td>
+                            <td>Rs. @c.RaisedAmount.ToString("N0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

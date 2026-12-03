@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | GiveHope</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/d4.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <partial name="_Navbar" />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="container mt-3"><div class="alert alert-success mb-0">@TempData["Success"]</div></div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="container mt-3"><div class="alert alert-danger mb-0">@TempData["Error"]</div></div>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p class="mb-0">&copy; 2026 GiveHope | Web Development Project</p>
+    </footer>
+
+    <div id="toastArea" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    @if (User.IsInRole("Admin") || User.IsInRole("NGO"))
+    {
+        <script src="~/lib/signalr/signalr.min.js"></script>
+        <script src="~/js/notifications.js" asp-append-version="true"></script>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,53 @@
+@model List<AdminUserRow>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="page-title">
+    <div class="container">
+        <h3 class="mb-0">Users</h3>
+    </div>
+</div>
+
+<div class="container">
+
+    <partial name="_AdminNav" />
+
+    <form id="antiForgeryForm">@Html.AntiForgeryToken()</form>
+    <div id="adminMessage" class="alert d-none"></div>
+
+    <div class="box">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>City</th><th>Role</th><th>Joined</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.FullName</td>
+                            <td>@u.Email</td>
+                            <td>@u.City</td>
+                            <td>@u.Role</td>
+                            <td>@u.CreatedAt.ToString("dd MMM yyyy")</td>
+                            <td><span class="tag @(u.IsLocked ? "tag-peach" : "tag-green")">@(u.IsLocked ? "Locked" : "Active")</span></td>
+                            <td>
+                                @if (u.Role != "Admin")
+                                {
+                                    <button type="button" class="btn @(u.IsLocked ? "btn-soft" : "btn-peach") btn-sm btn-admin-action"
+                                            data-id="@u.Id"
+                                            data-url="@Url.Action("ToggleLock", "Admin")">@(u.IsLocked ? "Unlock" : "Lock")</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js"></script>
+}

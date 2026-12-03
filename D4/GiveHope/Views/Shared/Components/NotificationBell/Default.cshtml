@@ -1,0 +1,35 @@
+@model NotificationBellViewModel
+
+<div class="dropdown d-inline-block">
+    <form id="notifForm" class="d-none"
+          data-read-url="@Url.Action("MarkRead", "Notifications")"
+          data-clear-url="@Url.Action("Clear", "Notifications")">
+        @Html.AntiForgeryToken()
+    </form>
+
+    <button class="btn btn-outline-secondary btn-sm" id="notifBell" type="button"
+            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+        Notifications <span class="badge bg-danger @(Model.Unread == 0 ? "d-none" : "")" id="notifBadge">@Model.Unread</span>
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-end notif-menu p-0">
+        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+            <strong class="small">Notifications</strong>
+            <button type="button" class="btn btn-link btn-sm p-0" id="notifClear">Clear</button>
+        </div>
+        <div id="notifList" class="notif-list">
+            @if (Model.Items.Count == 0)
+            {
+                <p class="text-muted small px-3 py-3 mb-0" id="notifEmpty">No notifications yet.</p>
+            }
+            @foreach (var n in Model.Items)
+            {
+                <div class="notif-item">
+                    <div class="fw-semibold small">@n.Title</div>
+                    <div class="small">@n.Message</div>
+                    <div class="small text-muted">@n.CreatedAt.ToString("dd MMM, HH:mm")</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

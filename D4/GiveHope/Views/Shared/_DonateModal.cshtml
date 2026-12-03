@@ -1,0 +1,40 @@
+<div class="modal fade" id="donateModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="donateForm" data-url="@Url.Action("Donate", "Donor")">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="CampaignId" id="donateCampaignId" />
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Donate to <span id="donateCampaignTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Amount (Rs.)</label>
+                        <input type="number" name="Amount" class="form-control" min="100" placeholder="e.g. 1000" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Payment method (demo)</label>
+                        <select name="PaymentMethod" class="form-select">
+                            <option>Easypaisa</option>
+                            <option>JazzCash</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="IsAnonymous" value="true" id="donateAnon" />
+                        <label class="form-check-label" for="donateAnon">Donate anonymously</label>
+                    </div>
+                    <p id="donateMessage" class="small mt-3 mb-0 d-none"></p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-soft">Donate Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

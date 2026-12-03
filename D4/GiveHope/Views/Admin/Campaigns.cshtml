@@ -1,0 +1,71 @@
+@model AdminCampaignsViewModel
+@{
+    ViewData["Title"] = "Campaigns";
+}
+
+<div class="page-title">
+    <div class="container">
+        <h3 class="mb-0">Campaigns</h3>
+    </div>
+</div>
+
+<div class="container">
+
+    <partial name="_AdminNav" />
+
+    <form id="antiForgeryForm">@Html.AntiForgeryToken()</form>
+    <div id="adminMessage" class="alert d-none"></div>
+
+    <div class="box">
+        @if (Model.Campaigns.Count == 0)
+        {
+            <p class="text-muted mb-0">No campaigns yet.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>Campaign</th><th>NGO</th><th>Category</th><th>Raised</th><th>Target</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model.Campaigns)
+                        {
+                            <tr>
+                                <td>@c.Title</td>
+                                <td>@c.NgoName</td>
+                                <td>@c.Category</td>
+                                <td>Rs. @c.RaisedAmount.ToString("N0")</td>
+                                <td>Rs. @c.TargetAmount.ToString("N0")</td>
+                                <td><span class="tag @(c.Status == "Active" ? "tag-green" : "tag-peach")">@c.Status</span></td>
+                                <td class="text-nowrap">
+                                    @if (c.Status == "Active")
+                                    {
+                                        <button type="button" class="btn btn-peach btn-sm btn-admin-action"
+                                                data-id="@c.Id" data-status="Closed"
+                                                data-confirm="Close this campaign? It will be hidden and will not accept donations."
+                                                data-url="@Url.Action("SetCampaignStatus", "Admin")">Close</button>
+                                    }
+                                    else if (c.Status == "Closed")
+                                    {
+                                        <button type="button" class="btn btn-soft btn-sm btn-admin-action"
+                                                data-id="@c.Id" data-status="Open"
+                                                data-url="@Url.Action("SetCampaignStatus", "Admin")">Reopen</button>
+                                    }
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-admin-action"
+                                            data-id="@c.Id"
+                                            data-confirm="Delete this campaign? This cannot be undone."
+                                            data-url="@Url.Action("DeleteCampaign", "Admin")">Delete</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js"></script>
+}

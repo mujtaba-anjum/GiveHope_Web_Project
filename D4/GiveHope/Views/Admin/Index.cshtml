@@ -1,0 +1,63 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-title">
+    <div class="container">
+        <h3 class="mb-0">Admin Dashboard</h3>
+    </div>
+</div>
+
+<div class="container">
+
+    <partial name="_AdminNav" />
+
+    <form id="antiForgeryForm">@Html.AntiForgeryToken()</form>
+
+    @await Component.InvokeAsync("AdminStats")
+
+    <div id="adminMessage" class="alert d-none"></div>
+
+    <div class="box mb-4">
+        <h5>NGOs Waiting for Approval</h5>
+        @if (Model.PendingNgos.Count == 0)
+        {
+            <p class="text-muted mb-0">No NGO is waiting for approval.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>NGO Name</th><th>Registration No.</th><th>City</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var n in Model.PendingNgos)
+                        {
+                            <tr>
+                                <td>@n.Name</td>
+                                <td>@n.RegistrationNumber</td>
+                                <td>@n.City</td>
+                                <td class="text-nowrap">
+                                    <button type="button" class="btn btn-soft btn-sm btn-admin-action"
+                                            data-id="@n.Id" data-status="Approved" data-after="remove"
+                                            data-url="@Url.Action("SetNgoStatus", "Admin")">Approve</button>
+                                    <button type="button" class="btn btn-peach btn-sm btn-admin-action"
+                                            data-id="@n.Id" data-status="Rejected" data-after="remove"
+                                            data-url="@Url.Action("SetNgoStatus", "Admin")">Reject</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    @await Component.InvokeAsync("TopCampaigns")
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js"></script>
+}

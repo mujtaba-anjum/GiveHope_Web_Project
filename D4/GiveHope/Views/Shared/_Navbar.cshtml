@@ -1,0 +1,48 @@
+@inject UserManager<ApplicationUser> UserManager
+
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">GiveHope</a>
+
+        <div class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+
+            @if (User.IsInRole("Donor"))
+            {
+                <a asp-controller="Donor" asp-action="Index">My Dashboard</a>
+            }
+            @if (User.IsInRole("NGO"))
+            {
+                <a asp-controller="Ngo" asp-action="Index">Dashboard</a>
+                <a asp-controller="Ngo" asp-action="Create">Create Campaign</a>
+                <a asp-controller="Ngo" asp-action="Donations">Donations</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin" asp-action="Index">Admin Dashboard</a>
+            }
+        </div>
+
+        <div>
+            @if (User.Identity.IsAuthenticated)
+            {
+                var me = await UserManager.GetUserAsync(User);
+
+                @if (User.IsInRole("Admin") || User.IsInRole("NGO"))
+                {
+                    @await Component.InvokeAsync("NotificationBell")
+                }
+
+                <span class="small mx-2">Hello, @(me?.FullName)</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary btn-sm">Login</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-soft btn-sm">Sign Up</a>
+            }
+        </div>
+    </div>
+</nav>

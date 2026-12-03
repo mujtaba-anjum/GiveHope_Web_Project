@@ -1,0 +1,75 @@
+@model NgoDashboardViewModel
+@{
+    ViewData["Title"] = "NGO Dashboard";
+}
+
+<div class="page-title">
+    <div class="container">
+        <h3 class="mb-0">@(Model.Ngo != null ? Model.Ngo.Name : "NGO Dashboard")</h3>
+    </div>
+</div>
+
+<div class="container">
+
+    @if (Model.Ngo == null)
+    {
+        <div class="alert alert-danger">No NGO profile was found for your account.</div>
+    }
+    else if (Model.Ngo.Status == "Pending")
+    {
+        <div class="alert alert-warning">Your NGO is waiting for the admin's approval. You can create campaigns after it is approved.</div>
+    }
+    else if (Model.Ngo.Status == "Rejected")
+    {
+        <div class="alert alert-danger">Your NGO was rejected by the admin.</div>
+    }
+
+    @if (Model.Ngo != null)
+    {
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="stat"><h3>Rs. @Model.TotalRaised.ToString("N0")</h3><small>Total raised</small></div>
+            </div>
+            <div class="col-md-6">
+                <div class="stat"><h3>@Model.Campaigns.Count</h3><small>My campaigns</small></div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">My Campaigns</h5>
+                @if (Model.Ngo.Status == "Approved")
+                {
+                    <a asp-action="Create" class="btn btn-soft btn-sm">Create New Campaign</a>
+                }
+            </div>
+
+            @if (Model.Campaigns.Count == 0)
+            {
+                <p class="text-muted mb-0">You have not created any campaign yet.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr><th>Campaign</th><th>Category</th><th>Raised</th><th>Target</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in Model.Campaigns)
+                            {
+                                <tr>
+                                    <td>@c.Title</td>
+                                    <td>@c.Category</td>
+                                    <td>Rs. @c.RaisedAmount.ToString("N0")</td>
+                                    <td>Rs. @c.TargetAmount.ToString("N0")</td>
+                                    <td><span class="tag @(c.Status == "Active" ? "tag-green" : "tag-peach")">@c.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+</div>
